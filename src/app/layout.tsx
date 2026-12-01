@@ -60,6 +60,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/og-cover.jpg',
+        secureUrl: `${SITE_URL}/images/og-cover.jpg`,
         width: 1200,
         height: 630,
         alt: 'Dra. Meiriélen Lopes (CRO/RS 34.132) - Dentista, Odontopediatra e Harmonização Orofacial em Torres/RS',
@@ -67,6 +68,7 @@ export const metadata: Metadata = {
       },
       {
         url: '/images/og-square.jpg',
+        secureUrl: `${SITE_URL}/images/og-square.jpg`,
         width: 600,
         height: 600,
         alt: 'Dra. Meiriélen Lopes - Odontopediatria, Ortodontia e Harmonização em Torres/RS',

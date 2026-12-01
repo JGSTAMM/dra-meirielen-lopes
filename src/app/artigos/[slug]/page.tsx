@@ -71,6 +71,7 @@ export async function generateMetadata({
       images: [
         {
           url: '/images/og-cover.jpg',
+          secureUrl: `${SITE_URL}/images/og-cover.jpg`,
           width: 1200,
           height: 630,
           alt: article.title,
