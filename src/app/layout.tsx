@@ -1,24 +1,9 @@
 import type { Metadata, Viewport } from 'next'
-import { Cormorant_Garamond, Plus_Jakarta_Sans } from 'next/font/google'
 import './globals.css'
 import { SITE_METADATA, SITE_URL } from '@/lib/site-data'
 
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  variable: '--font-serif',
-  display: 'swap',
-})
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-  variable: '--font-sans',
-  display: 'swap',
-})
-
 export const viewport: Viewport = {
-  themeColor: '#1C1512',
+  themeColor: '#0B0A09',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -28,18 +13,22 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_METADATA.title,
   description: SITE_METADATA.description,
-  applicationName: 'Dra. Daiane Medeiros Odontologia',
-  authors: [{ name: SITE_METADATA.name, url: SITE_URL }],
+  applicationName: 'Dra. Meiriélen Lopes Odontologia',
+  authors: [{ name: SITE_METADATA.fullName, url: SITE_URL }],
   generator: 'Next.js',
   keywords: [
-    'Dentista Passo de Torres',
-    'Dentista Torres RS',
-    'Dra Daiane Medeiros',
-    'Endodontia mecanizada Passo de Torres',
-    'Tratamento de canal sem dor',
-    'Clareamento dental Passo de Torres',
-    'Clínica odontológica Passo de Torres SC',
-    'Consultório odontológico Rua Nereu Ramos',
+    'Dentista em Torres RS',
+    'Odontopediatra em Torres RS',
+    'Dra Meiriélen Lopes',
+    'Tia Meiri dentista Torres',
+    'Aparelho na infância Torres RS',
+    'Harmonização orofacial Torres RS',
+    'Preenchimento labial Torres RS',
+    'Botox Torres RS',
+    'Clareamento dental Torres RS',
+    'Dentista para crianças com autismo TEA Torres',
+    'Laserterapia odontológica Torres',
+    'Scanner intraoral 3D Torres',
   ],
   creator: 'Pixirica Tecnologias',
   publisher: 'Pixirica Tecnologias',
@@ -65,7 +54,7 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'pt_BR',
     url: SITE_URL,
-    siteName: 'Dra. Daiane Medeiros Odontologia',
+    siteName: 'Dra. Meiriélen Lopes Odontologia',
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
     images: [
@@ -73,14 +62,14 @@ export const metadata: Metadata = {
         url: '/images/og-cover.jpg',
         width: 1200,
         height: 630,
-        alt: 'Dra. Daiane Medeiros Torres - Dentista em Passo de Torres SC e Torres RS - CRO/SC 24960',
+        alt: 'Dra. Meiriélen Lopes (CRO/RS 34.132) - Dentista, Odontopediatra e Harmonização Orofacial em Torres/RS',
         type: 'image/jpeg',
       },
       {
         url: '/images/og-square.jpg',
         width: 600,
         height: 600,
-        alt: 'Dra. Daiane Medeiros - Odontologia e Endodontia Mecanizada',
+        alt: 'Dra. Meiriélen Lopes - Odontopediatria, Ortodontia e Harmonização em Torres/RS',
         type: 'image/jpeg',
       },
     ],
@@ -90,7 +79,7 @@ export const metadata: Metadata = {
     title: SITE_METADATA.title,
     description: SITE_METADATA.description,
     images: ['/images/og-cover.jpg'],
-    creator: '@dra_daiane_medeiros',
+    creator: '@drameirielenlopes',
   },
   icons: {
     icon: [
@@ -115,8 +104,16 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="pt-BR" className={`${cormorant.variable} ${jakarta.variable}`}>
-      <body className="font-sans antialiased bg-champagne-50 text-espresso-900 selection:bg-dourado selection:text-espresso-950">
+    <html lang="pt-BR">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body className="font-sans antialiased bg-obsidian-950 text-marfim-50 selection:bg-ouro selection:text-obsidian-950">
         {children}
       </body>
     </html>

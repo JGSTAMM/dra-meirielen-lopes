@@ -5,10 +5,41 @@ export function generateHomeJsonLd() {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}#organization`,
+        name: SITE_METADATA.clinicName,
+        url: SITE_URL,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${SITE_URL}/icon.png`,
+        },
+        sameAs: [SITE_METADATA.instagram, SITE_METADATA.googleMapsUrl],
+        contactPoint: {
+          '@type': 'ContactPoint',
+          telephone: SITE_METADATA.phone,
+          contactType: 'customer service',
+          areaServed: ['BR-RS', 'BR-SC'],
+          availableLanguage: 'Portuguese',
+        },
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: SITE_METADATA.address.street,
+          addressLocality: SITE_METADATA.address.city,
+          addressRegion: SITE_METADATA.address.state,
+          postalCode: SITE_METADATA.address.postalCode,
+          addressCountry: SITE_METADATA.address.country,
+        },
+      },
+      {
         '@type': 'Dentist',
         '@id': `${SITE_URL}#dentist`,
         name: SITE_METADATA.clinicName,
-        alternateName: ['Dra. Daiane Medeiros', 'Consultório Dra. Daiane Medeiros Torres'],
+        alternateName: [
+          'Dra. Meiriélen Lopes',
+          'Dra. Meiriélen de Mello Lopes',
+          'Tia Meiri Odontopediatra',
+          'Dentista Meiriélen Lopes Torres',
+        ],
         description: SITE_METADATA.description,
         url: SITE_URL,
         telephone: SITE_METADATA.phone,
@@ -18,6 +49,13 @@ export function generateHomeJsonLd() {
         currenciesAccepted: 'BRL',
         paymentAccepted: 'Dinheiro, Cartão de Crédito, Cartão de Débito, PIX',
         hasMap: SITE_METADATA.googleMapsUrl,
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: SITE_METADATA.rating.value,
+          reviewCount: SITE_METADATA.rating.count,
+          bestRating: 5,
+          worstRating: 1,
+        },
         address: {
           '@type': 'PostalAddress',
           streetAddress: SITE_METADATA.address.street,
@@ -34,13 +72,13 @@ export function generateHomeJsonLd() {
         areaServed: [
           {
             '@type': 'City',
-            name: 'Passo de Torres',
-            addressRegion: 'SC',
+            name: 'Torres',
+            addressRegion: 'RS',
           },
           {
             '@type': 'City',
-            name: 'Torres',
-            addressRegion: 'RS',
+            name: 'Passo de Torres',
+            addressRegion: 'SC',
           },
           {
             '@type': 'AdministrativeArea',
@@ -54,32 +92,25 @@ export function generateHomeJsonLd() {
         openingHoursSpecification: [
           {
             '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '08:30',
-            closes: '18:30',
-          },
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Saturday'],
-            opens: '08:30',
-            closes: '12:00',
+            dayOfWeek: [
+              'Monday',
+              'Tuesday',
+              'Wednesday',
+              'Thursday',
+              'Friday',
+              'Saturday',
+            ],
+            opens: '08:00',
+            closes: '20:00',
           },
         ],
-        sameAs: [
-          SITE_METADATA.instagram,
-          SITE_METADATA.googleMapsUrl,
-        ],
+        sameAs: [SITE_METADATA.instagram, SITE_METADATA.googleMapsUrl],
         founder: {
-          '@type': 'Person',
           '@id': `${SITE_URL}#doctor`,
-          name: SITE_METADATA.name,
-          jobTitle: 'Cirurgiã-Dentista',
-          identifier: SITE_METADATA.cro,
-          sameAs: SITE_METADATA.instagram,
         },
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
-          name: 'Procedimentos e Tratamentos Odontológicos',
+          name: 'Especialidades e Tratamentos Odontológicos e Harmonização Orofacial',
           itemListElement: PROCEDURES.map((p, idx) => ({
             '@type': 'Offer',
             itemOffered: {
@@ -94,14 +125,16 @@ export function generateHomeJsonLd() {
       {
         '@type': 'Person',
         '@id': `${SITE_URL}#doctor`,
-        name: SITE_METADATA.name,
+        name: SITE_METADATA.fullName,
+        alternateName: ['Dra. Meiriélen Lopes', 'Dra. Meiri', 'Tia Meiri'],
         jobTitle: 'Cirurgiã-Dentista',
         worksFor: {
           '@id': `${SITE_URL}#dentist`,
         },
         identifier: SITE_METADATA.cro,
-        description: 'Cirurgiã-Dentista graduada há mais de 4 anos, com foco em Endodontia Mecanizada, Clareamento Dental, Estética e Clínica Geral em Passo de Torres/SC e Torres/RS.',
-        image: `${SITE_URL}/images/dra-daiane-avatar.jpg`,
+        description:
+          'Cirurgiã-Dentista (CRO/RS 34.132) em Torres/RS, especialista em atendimento humanizado com foco em Odontopediatria lúdica e inclusiva (TEA), Aparelho na Infância, Ortodontia, Harmonização Orofacial, Clareamento e Laserterapia.',
+        image: `${SITE_URL}/images/dra-meirielen-avatar.jpg`,
         sameAs: SITE_METADATA.instagram,
       },
       {
@@ -111,6 +144,11 @@ export function generateHomeJsonLd() {
         name: SITE_METADATA.title,
         description: SITE_METADATA.description,
         inLanguage: 'pt-BR',
+        potentialAction: {
+          '@type': 'SearchAction',
+          target: `${SITE_URL}/?q={search_term_string}`,
+          'query-input': 'required name=search_term_string',
+        },
         publisher: {
           '@type': 'Organization',
           name: SITE_METADATA.developer.name,
@@ -154,7 +192,7 @@ export function generateArticleJsonLd(article: Article) {
     inLanguage: 'pt-BR',
     author: {
       '@type': 'Person',
-      name: SITE_METADATA.name,
+      name: SITE_METADATA.fullName,
       jobTitle: 'Cirurgiã-Dentista',
       identifier: SITE_METADATA.cro,
       url: SITE_URL,
@@ -171,6 +209,11 @@ export function generateArticleJsonLd(article: Article) {
         name: SITE_METADATA.developer.name,
         url: SITE_METADATA.developer.url,
       },
+    },
+    creator: {
+      '@type': 'Organization',
+      name: SITE_METADATA.developer.name,
+      url: SITE_METADATA.developer.url,
     },
   }
 }

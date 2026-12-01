@@ -3,13 +3,13 @@ import { SITE_METADATA } from '@/lib/site-data'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Dra. Daiane Medeiros - Odontologia',
-    short_name: 'Dra. Daiane',
+    name: 'Dra. Meiriélen Lopes - Odontologia & Harmonização',
+    short_name: 'Dra. Meiriélen',
     description: SITE_METADATA.description,
     start_url: '/',
     display: 'standalone',
-    background_color: '#FAF7F2',
-    theme_color: '#1C1512',
+    background_color: '#0B0A09',
+    theme_color: '#0B0A09',
     icons: [
       {
         src: '/favicon.ico',

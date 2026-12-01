@@ -3,26 +3,60 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    color-scheme: dark;
+  }
+
   html {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
-    color: #1C1512;
-    background-color: #FAF7F2;
+    color: #FAF6EE;
+    background-color: #0B0A09;
+    color-scheme: dark;
   }
 
   body {
     overflow-x: hidden;
     min-height: 100vh;
+    background-color: #0B0A09;
+    color: #FAF6EE;
+    line-height: 1.5;
   }
 
-  h1, h2, h3, h4 {
+  h1, h2, h3, h4, th {
     text-wrap: balance;
   }
 
-  p, li {
+  p {
     text-wrap: pretty;
   }
+
+  :where(a, button, summary, [tabindex]):focus-visible {
+    outline: 2px solid #F4DF9E;
+    outline-offset: 3px;
+  }
+}
+
+/* Visually hidden utility (accessible skip links & screen-reader context) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Off-screen rendering optimization for heavy below-the-fold sections */
+.section-defer-render {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }
 
 /* Custom 3D tilt perspective container */
@@ -30,27 +64,81 @@
   perspective: 1000px;
 }
 
-/* Custom shimmer animation */
-@keyframes shimmer {
-  0% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
+/* Luxury gold text gradient with Forced Colors Mode fallback */
+.text-gold-gradient {
+  background: linear-gradient(120deg, #F4DF9E 0%, #D4AF37 45%, #FFF1C9 75%, #C99D2E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.animate-shimmer {
-  animation: shimmer 2.5s infinite;
+@media (forced-colors: active) {
+  .text-gold-gradient {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
 }
 
-/* 3D Glassmorphism */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(223, 193, 123, 0.25);
+/* Playful Jaleco rainbow-gold accent bar */
+.jaleco-ribbon {
+  background: linear-gradient(
+    90deg,
+    #D4AF37 0%,
+    #FF6B9D 22%,
+    #FFD166 44%,
+    #38E4AE 66%,
+    #4CC9F0 84%,
+    #B388FF 100%
+  );
 }
 
-.glass-panel-dark {
-  background: rgba(28, 21, 18, 0.85);
+/* Dark luxury glass panels */
+.glass-obsidian {
+  background: rgba(18, 15, 13, 0.78);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(197, 160, 89, 0.3);
+  border: 1px solid rgba(212, 175, 55, 0.24);
+}
+
+.glass-obsidian-strong {
+  background: rgba(14, 12, 10, 0.88);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 55, 0.34);
+}
+
+/* Subtle colorful + gold border glow for pediatric highlights */
+.jaleco-card-frame {
+  position: relative;
+  background: linear-gradient(145deg, rgba(24, 20, 18, 0.92), rgba(14, 12, 10, 0.94));
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  box-shadow:
+    0 20px 44px -18px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(255, 107, 157, 0.12),
+    inset 0 1px 0 rgba(244, 223, 158, 0.16);
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-in {
+    animation: none;
+  }
 }
